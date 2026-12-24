@@ -29,7 +29,12 @@ const matchSchema = new mongoose.Schema(
       type: Number,
       default: 20,
     },
-  },
+    score: { type: Number, default: 0 },
+    wickets: { type: Number, default: 0 },
+    currentOver: { type: Number, default: 0 },
+    currentBall: { type: Number, default: 0 },
+    nextSeq: { type: Number, default: 1 },
+    },
   {
     timestamps: true,
   }
