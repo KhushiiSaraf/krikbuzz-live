@@ -1,6 +1,6 @@
 import { Match } from '../models/Match.js';
 import { Ball } from '../models/Ball.js';
-
+import { broadcastToMatch } from '../websocket.js';
 
 const deliveries = [
   { runs: 1, isWicket: false },
@@ -59,9 +59,20 @@ export async function generateBall(matchId) {
 
   await match.save();
 
-  deliveryIndex = (deliveryIndex + 1) % deliveries.length;
+  broadcastToMatch(match._id, {
+    type: 'new_ball',
+    ball,
+    scoreboard: {
+        score: match.score,
+        wickets: match.wickets,
+        currentOver: match.currentOver,
+        currentBall: match.currentBall,
+    },
+   });
 
-  return ball;
+    deliveryIndex = (deliveryIndex + 1) % deliveries.length;
+
+    return ball;
 }
 
 export function startSimulator(matchId) {
@@ -83,5 +94,5 @@ export function startSimulator(matchId) {
       console.error('Simulator error:', error.message);
       clearInterval(timer);
     }
-  }, 2000);
+  }, 5000);
 }
