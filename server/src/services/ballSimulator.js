@@ -1,6 +1,7 @@
 import { Match } from '../models/Match.js';
 import { Ball } from '../models/Ball.js';
 import { broadcastToMatch } from '../websocket.js';
+import { scorePredictions } from './predictionScoring.js';
 
 const deliveries = [
   { runs: 1, isWicket: false },
@@ -69,6 +70,14 @@ export async function generateBall(matchId) {
         currentBall: match.currentBall,
     },
    });
+
+   if (ballNumber === 6) {
+      try {
+        await scorePredictions(match._id, match.currentInnings, overNumber);
+      } catch (error) {
+        console.error('Prediction scoring failed:', error.message);
+      }
+    }
 
     deliveryIndex = (deliveryIndex + 1) % deliveries.length;
 
