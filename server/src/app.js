@@ -7,6 +7,7 @@ import authRouter from './routes/auth.js';
 import predictionsRouter from './routes/predictions.js';
 import leaderboardRouter from './routes/leaderboard.js';
 import chatRouter from './routes/chat.js';
+import askRouter from './routes/ask.js';
 
 export function createApp() {
   const app = express();
@@ -19,6 +20,7 @@ export function createApp() {
   app.use('/api/predictions', predictionsRouter);
   app.use('/api/leaderboard', leaderboardRouter);
   app.use('/api/chat', chatRouter);
+  app.use('/api/ask', askRouter);
   
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
