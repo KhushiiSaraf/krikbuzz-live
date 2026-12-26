@@ -53,25 +53,37 @@ export function setupWebSocket(server) {
         },
     }));
 
-    // Combine recovered balls with live messages received during recovery
-    const allMessages = [...replayMessages, ...ws.pendingMessages];
-
-    // Remove duplicates using sequence numbers
-    const uniqueMessages = new Map();
-
-    for (const message of allMessages) {
-        uniqueMessages.set(message.ball.seq, message);
-    }
-
-    // Send messages in sequence order
-    const sortedMessages = [...uniqueMessages.values()].sort(
-        (a, b) => a.ball.seq - b.ball.seq
+    // Separate ball events from other events like chat and commentary.
+    const pendingBallMessages = ws.pendingMessages.filter(
+    (message) => message.type === 'new_ball'
     );
 
-    for (const message of sortedMessages) {
-        if (ws.readyState === WebSocket.OPEN) {
+    const otherMessages = ws.pendingMessages.filter(
+    (message) => message.type !== 'new_ball'
+    );
+
+    // Combine recovered balls with new balls received during recovery.
+    const allBallMessages = [...replayMessages, ...pendingBallMessages];
+
+    // Remove duplicate balls using their sequence numbers.
+    const uniqueMessages = new Map();
+
+    for (const message of allBallMessages) {
+    uniqueMessages.set(message.ball.seq, message);
+    }
+
+    // Sort balls in sequence order.
+    const sortedBallMessages = [...uniqueMessages.values()].sort(
+    (a, b) => a.ball.seq - b.ball.seq
+    );
+
+    // Send recovered balls first, followed by other pending events.
+    const messagesToSend = [...sortedBallMessages, ...otherMessages];
+
+    for (const message of messagesToSend) {
+    if (ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify(message));
-        }
+    }
     }
 
     // Recovery finished; future messages can be sent directly

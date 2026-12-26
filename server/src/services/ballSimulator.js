@@ -2,6 +2,7 @@ import { Match } from '../models/Match.js';
 import { Ball } from '../models/Ball.js';
 import { broadcastToMatch } from '../websocket.js';
 import { scorePredictions } from './predictionScoring.js';
+import { generateCommentary } from './commentary.js';
 
 const deliveries = [
   { runs: 1, isWicket: false },
@@ -70,6 +71,12 @@ export async function generateBall(matchId) {
         currentBall: match.currentBall,
     },
    });
+
+   // Generate AI commentary in the background
+    generateCommentary(ball, {
+      score: match.score,
+      wickets: match.wickets,
+    });
 
    if (ballNumber === 6) {
       try {
