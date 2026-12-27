@@ -223,44 +223,41 @@ function App() {
     ? commentaryBalls
     : commentaryBalls.slice(0, 8);
 
-  return (
-    <main className="min-h-screen bg-[#0c0d13] text-white">
-
+    return (
+    <main className="min-h-screen bg-[#090b12] text-white">
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#101116]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090b12]/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-3 sm:px-8">
           <div>
             <h1 className="text-2xl font-black tracking-tight">
               KRIK<span className="text-indigo-400">BUZZ</span>
             </h1>
-            <p className="text-[10px] font-semibold tracking-[0.25em] text-gray-500">
-              LIVE CRICKET EXPERIENCE
+            <p className="text-[9px] font-bold tracking-[0.3em] text-gray-500">
+              THE LIVE CRICKET EXPERIENCE
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-            <span className={`h-2 w-2 rounded-full ${
-              connection === 'connected'
-                ? 'bg-emerald-400'
-                : 'bg-red-400'
+          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2">
+            <span className={`live-dot h-2 w-2 rounded-full ${
+              connection === 'connected' ? 'bg-emerald-400' : 'bg-red-400'
             }`} />
-            <span className="text-xs text-gray-300">
-              {connection === 'connected' ? 'Live connected' : 'Reconnecting'}
+            <span className="text-xs font-medium text-gray-300">
+              {connection === 'connected' ? 'LIVE CONNECTED' : 'RECONNECTING'}
             </span>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-7 sm:px-6">
+      <div className="mx-auto max-w-[1500px] space-y-6 px-4 py-6 sm:px-8">
 
         {/* Page heading */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-indigo-400">
+            <p className="text-[11px] font-black tracking-[0.25em] text-indigo-400">
               MATCH CENTRE
             </p>
-            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
-              The live action.
+            <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+              The game is on.
             </h2>
           </div>
 
@@ -268,18 +265,12 @@ function App() {
             value={selectedMatch._id}
             onChange={async (event) => {
               const matchId = event.target.value;
-
               try {
                 setSwitchingMatch(true);
-
                 const response = await fetch(`${API}/matches/${matchId}`);
-
-                if (!response.ok) {
-                  throw new Error('Unable to fetch latest match details');
-                }
+                if (!response.ok) throw new Error('Unable to fetch match details');
 
                 const latestMatch = await response.json();
-
                 setSelectedMatch(latestMatch);
                 setShowHistory(false);
               } catch (err) {
@@ -288,7 +279,7 @@ function App() {
                 setSwitchingMatch(false);
               }
             }}
-            className="max-w-full rounded-xl border border-white/10 bg-[#191a23] px-4 py-3 text-sm text-white outline-none"
+            className="rounded-xl border border-white/10 bg-[#171a26] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-indigo-400"
           >
             {matches.map((match) => (
               <option key={match._id} value={match._id}>
@@ -297,184 +288,208 @@ function App() {
             ))}
           </select>
         </div>
-         {switchingMatch && (
-            <div className="rounded-xl border border-indigo-400/20 bg-indigo-500/10 p-3 text-center text-sm text-indigo-300">
-              Updating match score...
-            </div>
-          )}   
-        {/* Match hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#28264a] via-[#191a2b] to-[#11121a] p-6 shadow-2xl shadow-indigo-950/20 sm:p-9">
 
-          <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-indigo-500/20 blur-[90px]" />
-          <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-purple-500/15 blur-[90px]" />
+        {switchingMatch && (
+          <div className="rounded-xl bg-indigo-500/10 p-3 text-center text-sm text-indigo-300">
+            Updating match...
+          </div>
+        )}
 
-          <div className="relative">
-            <div className="mb-10 flex items-center justify-between">
-              <span className="rounded-full border border-red-400/20 bg-red-500/10 px-4 py-2 text-xs font-bold tracking-wider text-red-400">
+        {/* MATCH HERO */}
+        <section
+          className="relative isolate overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/40"
+          style={{
+            backgroundImage: `
+              linear-gradient(90deg, rgba(8,10,20,.94), rgba(12,14,29,.78), rgba(8,10,20,.94)),
+              linear-gradient(0deg, rgba(8,10,20,.9), transparent),
+              url('https://images.unsplash.com/photo-1750716413381-1c9a0d94db84?auto=format&fit=crop&w=2400&q=85')
+            `,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center 45%',
+          }}
+        >
+          <div className="absolute inset-0 -z-10 bg-indigo-950/20" />
+
+          <div className="relative p-5 sm:p-8 lg:p-10">
+
+            {/* Match status */}
+            <div className="flex items-center justify-between">
+              <span className={`rounded-full border px-4 py-2 text-[10px] font-black tracking-widest ${
+                selectedMatch.status === 'live'
+                  ? 'border-red-400/30 bg-red-500/15 text-red-300'
+                  : 'border-white/20 bg-white/10 text-gray-300'
+              }`}>
                 {selectedMatch.status === 'live' ? '● LIVE MATCH' : selectedMatch.status.toUpperCase()}
               </span>
 
-              <span className="text-xs text-gray-400">
-                T20 · {selectedMatch.totalOvers} overs
+              <span className="text-xs font-semibold tracking-wider text-gray-300">
+                T20 · {selectedMatch.totalOvers} OVERS
               </span>
             </div>
 
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-8">
+            {/* Teams and score */}
+            <div className="mx-auto mt-10 grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-3 sm:mt-12 sm:gap-10">
 
-              <div className="flex flex-col items-center gap-4">
-                <TeamBadge name={selectedMatch.teamA} />
-                <h3 className="text-center text-base font-bold sm:text-xl">
+              <div className="flex flex-col items-center gap-3">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl border border-blue-300/30 bg-gradient-to-br from-blue-500/40 to-indigo-800/60 text-xl font-black shadow-xl shadow-blue-950/40 sm:h-24 sm:w-24 sm:text-3xl">
+                  {selectedMatch.teamA?.slice(0, 3).toUpperCase()}
+                </div>
+                <h3 className="text-center text-sm font-bold sm:text-xl">
                   {selectedMatch.teamA}
                 </h3>
               </div>
 
               <div className="text-center">
-                <p className="text-xs font-bold tracking-widest text-gray-500">
+                <p className="text-[10px] font-black tracking-[0.3em] text-gray-400">
                   VS
                 </p>
-                <div className="my-3 h-px w-10 bg-white/20" />
-                <p className="text-xs text-gray-500">INNINGS</p>
-                <p className="mt-1 font-bold text-indigo-300">
+                <div className="my-3 h-px w-8 bg-white/30 sm:w-14" />
+                <p className="text-[9px] font-bold tracking-widest text-gray-400">
+                  INNINGS
+                </p>
+                <p className="mt-1 text-lg font-black text-indigo-300">
                   {selectedMatch.currentInnings}
                 </p>
               </div>
 
-              <div className="flex flex-col items-center gap-4">
-                <TeamBadge name={selectedMatch.teamB} />
-                <h3 className="text-center text-base font-bold sm:text-xl">
+              <div className="flex flex-col items-center gap-3">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl border border-yellow-300/30 bg-gradient-to-br from-yellow-500/30 to-orange-800/50 text-xl font-black shadow-xl shadow-orange-950/40 sm:h-24 sm:w-24 sm:text-3xl">
+                  {selectedMatch.teamB?.slice(0, 3).toUpperCase()}
+                </div>
+                <h3 className="text-center text-sm font-bold sm:text-xl">
                   {selectedMatch.teamB}
                 </h3>
               </div>
             </div>
 
-            <div className="mt-10 rounded-2xl border border-white/10 bg-black/20 p-5 text-center sm:p-7">
-              <p className="text-xs font-bold tracking-[0.2em] text-gray-400">
+            {/* Score */}
+            <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-white/15 bg-[#090b12]/75 px-4 py-5 text-center shadow-2xl backdrop-blur-md sm:mt-10 sm:px-8 sm:py-6">
+              <p className="text-[10px] font-black tracking-[0.3em] text-indigo-300">
                 CURRENT SCORE
               </p>
 
-              <p className="mt-3 text-5xl font-black tracking-tight sm:text-7xl">
+              <p className="mt-1 text-6xl font-black tracking-tighter sm:text-8xl">
                 {selectedMatch.score}
-                <span className="mx-1 text-3xl text-gray-500 sm:text-5xl">/</span>
+                <span className="mx-1 text-4xl text-gray-500 sm:text-6xl">/</span>
                 {selectedMatch.wickets}
               </p>
 
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
-                <span className="rounded-full bg-white/5 px-4 py-2 text-sm text-gray-300">
-                  Overs {selectedMatch.currentOver}.{selectedMatch.currentBall}
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
+                <span className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold text-gray-200">
+                  OVERS {selectedMatch.currentOver}.{selectedMatch.currentBall}
                 </span>
-                <span className="rounded-full bg-white/5 px-4 py-2 text-sm text-gray-300">
-                  {selectedMatch.totalOvers} overs
+                <span className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold text-gray-200">
+                  {selectedMatch.totalOvers} OVERS
                 </span>
               </div>
             </div>
+
           </div>
         </section>
 
-        {/* Current over */}
-        <section className="rounded-3xl border border-white/10 bg-[#171820] p-6 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-indigo-400">
-                LIVE TRACKER
-              </p>
-              <h3 className="mt-2 text-xl font-bold">
-                Current Over
-              </h3>
-            </div>
+        {/* LIVE INFORMATION */}
+        <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
 
-            <span className="rounded-full bg-indigo-500/10 px-4 py-2 text-sm font-semibold text-indigo-300">
-              Over {currentOverNumber + 1}
-            </span>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            {currentOverBalls.length > 0 ? (
-              currentOverBalls.map((ball) => (
-                <div
-                  key={ball._id}
-                  className={`grid h-12 w-12 place-items-center rounded-full border text-sm font-bold ${getBallStyle(ball)}`}
-                  title={`${ball.runs + (ball.extras || 0)} runs`}
-                >
-                  {getBallLabel(ball)}
-                </div>
-              ))
-            ) : (
-              <p className="text-sm text-gray-500">
-                Waiting for the next over...
-              </p>
-            )}
-          </div>
-
-          <p className="mt-4 text-xs text-gray-500">
-            W = Wicket · 4 = Boundary · 6 = Six
-          </p>
-        </section>
-
-        {/* Commentary */}
-        {(selectedMatch.status !== 'completed' || commentaryBalls.length > 0) && (
-        <section>
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-indigo-400">
-                BALL BY BALL
-              </p>
-              <h3 className="mt-2 text-xl font-bold">
-                Live Commentary
-              </h3>
-            </div>
-
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-gray-400">
-              {balls.length} deliveries
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {visibleBalls.map((ball) => (
-              <article
-                key={ball._id}
-                className="ball-entry rounded-2xl border border-white/10 bg-[#171820] p-4 transition hover:border-indigo-400/30 sm:p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <span className="text-sm font-bold text-indigo-300">
-                      {ball.over + 1}.{ball.ball}
-                    </span>
-                    <span className="ml-3 text-xs text-gray-500">
-                      Innings {ball.innings}
-                    </span>
-                  </div>
-
-                  <span className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${getBallStyle(ball)}`}>
-                    {ball.isWicket
-                      ? 'WICKET'
-                      : `${ball.runs + (ball.extras || 0)} RUNS`}
-                  </span>
-                </div>
-
-                <p className="mt-3 text-sm leading-relaxed text-gray-300">
-                  {ball.commentary || (
-                    <span className="text-indigo-300">
-                      ✦ Generating AI commentary...
-                    </span>
-                  )}
+          {/* Current Over */}
+          <section className="rounded-2xl border border-white/10 bg-[#141722] p-5 sm:p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[10px] font-black tracking-[0.25em] text-indigo-400">
+                  LIVE TRACKER
                 </p>
-              </article>
-            ))}
-          </div>
+                <h3 className="mt-1 text-xl font-bold">Current Over</h3>
+              </div>
 
-          {balls.length > 8 && (
-            <button
-              onClick={() => setShowHistory((previous) => !previous)}
-              className="mt-5 w-full rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-semibold text-indigo-300 transition hover:bg-white/10"
-            >
-              {showHistory ? 'Show recent deliveries' : 'View full match history'}
-            </button>
+              <span className="rounded-full bg-indigo-500/15 px-3 py-2 text-xs font-bold text-indigo-300">
+                OVER {currentOverNumber + 1}
+              </span>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              {currentOverBalls.length > 0 ? (
+                currentOverBalls.map((ball) => (
+                  <div
+                    key={ball._id}
+                    className={`grid h-12 w-12 place-items-center rounded-full border text-sm font-black ${getBallStyle(ball)}`}
+                    title={`${ball.runs + (ball.extras || 0)} runs`}
+                  >
+                    {getBallLabel(ball)}
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-gray-500">
+                  Waiting for the next delivery...
+                </p>
+              )}
+            </div>
+
+            <p className="mt-6 text-xs text-gray-500">
+              W = Wicket · 4 = Boundary · 6 = Six
+            </p>
+          </section>
+
+          {/* Commentary */}
+          {(selectedMatch.status !== 'completed' || commentaryBalls.length > 0) && (
+            <section className="rounded-2xl border border-white/10 bg-[#141722] p-5 sm:p-6">
+              <div className="mb-5 flex items-center justify-between">
+                <div>
+                  <p className="text-[10px] font-black tracking-[0.25em] text-indigo-400">
+                    BALL BY BALL
+                  </p>
+                  <h3 className="mt-1 text-xl font-bold">Live Commentary</h3>
+                </div>
+
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-gray-400">
+                  {balls.length} deliveries
+                </span>
+              </div>
+
+              <div className="max-h-[350px] space-y-3 overflow-y-auto pr-2">
+                {visibleBalls.map((ball) => (
+                  <article
+                    key={ball._id}
+                    className="ball-entry rounded-xl border border-white/[0.07] bg-white/[0.035] p-4 transition hover:border-indigo-400/30"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-sm font-black text-indigo-300">
+                        {ball.over + 1}.{ball.ball}
+                        <span className="ml-2 text-xs font-medium text-gray-500">
+                          Innings {ball.innings}
+                        </span>
+                      </span>
+
+                      <span className={`rounded-lg border px-3 py-1 text-[10px] font-black ${getBallStyle(ball)}`}>
+                        {ball.isWicket
+                          ? 'WICKET'
+                          : `${ball.runs + (ball.extras || 0)} RUNS`}
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-sm leading-relaxed text-gray-300">
+                      {ball.commentary || (
+                        <span className="text-indigo-300">
+                          ✦ Generating AI commentary...
+                        </span>
+                      )}
+                    </p>
+                  </article>
+                ))}
+              </div>
+
+              {balls.length > 8 && (
+                <button
+                  onClick={() => setShowHistory((previous) => !previous)}
+                  className="mt-4 w-full rounded-xl border border-white/10 bg-white/5 py-3 text-xs font-bold text-indigo-300 transition hover:bg-indigo-500/10"
+                >
+                  {showHistory ? 'SHOW RECENT DELIVERIES' : 'VIEW FULL MATCH HISTORY'}
+                </button>
+              )}
+            </section>
           )}
-        </section>
-        )}
+        </div>
 
-        <footer className="border-t border-white/10 py-6 text-center text-xs text-gray-600">
-          KRIKBUZZ LIVE · Powered by real-time data & AI
+        <footer className="border-t border-white/10 py-5 text-center text-[10px] font-semibold tracking-widest text-gray-600">
+          KRIKBUZZ LIVE · POWERED BY REAL-TIME DATA & AI
         </footer>
       </div>
     </main>
